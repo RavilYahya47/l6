@@ -1,0 +1,310 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-insert-initial-categories
+      author: system
+      changes:
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: name
+                  value: Electronics
+              - column:
+                  name: description
+                  value: Electronic devices and accessories
+              - column:
+                  name: status
+                  value: ACTIVE
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: name
+                  value: Books
+              - column:
+                  name: description
+                  value: Physical and digital books
+              - column:
+                  name: status
+                  value: ACTIVE
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: name
+                  value: Clothing
+              - column:
+                  name: description
+                  value: Apparel and fashion items
+              - column:
+                  name: status
+                  value: ACTIVE
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: name
+                  value: Home & Garden
+              - column:
+                  name: description
+                  value: Home improvement and garden supplies
+              - column:
+                  name: status
+                  value: ACTIVE
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: name
+                  value: Sports & Outdoors
+              - column:
+                  name: description
+                  value: Sports equipment and outdoor gear
+              - column:
+                  name: status
+                  value: ACTIVE
+
+  - changeSet:
+      id: 003-insert-initial-products
+      author: system
+      changes:
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  value: ELEC-001
+              - column:
+                  name: name
+                  value: Wireless Bluetooth Headphones
+              - column:
+                  name: description
+                  value: High-quality wireless headphones with noise cancellation
+              - column:
+                  name: price
+                  value: 149.99
+              - column:
+                  name: stock_quantity
+                  value: 250
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: category_id
+                  valueComputed: (SELECT id FROM categories WHERE name = 'Electronics')
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  value: ELEC-002
+              - column:
+                  name: name
+                  value: 4K Smart TV 55 inch
+              - column:
+                  name: description
+                  value: Ultra HD smart television with streaming apps
+              - column:
+                  name: price
+                  value: 599.99
+              - column:
+                  name: stock_quantity
+                  value: 50
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: category_id
+                  valueComputed: (SELECT id FROM categories WHERE name = 'Electronics')
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  value: BOOK-001
+              - column:
+                  name: name
+                  value: Clean Code by Robert Martin
+              - column:
+                  name: description
+                  value: A handbook of agile software craftsmanship
+              - column:
+                  name: price
+                  value: 42.99
+              - column:
+                  name: stock_quantity
+                  value: 150
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: category_id
+                  valueComputed: (SELECT id FROM categories WHERE name = 'Books')
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  value: BOOK-002
+              - column:
+                  name: name
+                  value: Design Patterns
+              - column:
+                  name: description
+                  value: Elements of reusable object-oriented software
+              - column:
+                  name: price
+                  value: 54.99
+              - column:
+                  name: stock_quantity
+                  value: 100
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: category_id
+                  valueComputed: (SELECT id FROM categories WHERE name = 'Books')
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  value: CLOTH-001
+              - column:
+                  name: name
+                  value: Premium Cotton T-Shirt
+              - column:
+                  name: description
+                  value: Comfortable cotton t-shirt available in multiple colors
+              - column:
+                  name: price
+                  value: 24.99
+              - column:
+                  name: stock_quantity
+                  value: 500
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: category_id
+                  valueComputed: (SELECT id FROM categories WHERE name = 'Clothing')
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  value: CLOTH-002
+              - column:
+                  name: name
+                  value: Denim Jeans
+              - column:
+                  name: description
+                  value: Classic fit denim jeans
+              - column:
+                  name: price
+                  value: 69.99
+              - column:
+                  name: stock_quantity
+                  value: 300
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: category_id
+                  valueComputed: (SELECT id FROM categories WHERE name = 'Clothing')
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  value: HOME-001
+              - column:
+                  name: name
+                  value: LED Desk Lamp
+              - column:
+                  name: description
+                  value: Adjustable LED desk lamp with USB charging port
+              - column:
+                  name: price
+                  value: 34.99
+              - column:
+                  name: stock_quantity
+                  value: 200
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: category_id
+                  valueComputed: (SELECT id FROM categories WHERE name = 'Home & Garden')
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  value: SPORT-001
+              - column:
+                  name: name
+                  value: Yoga Mat
+              - column:
+                  name: description
+                  value: Premium non-slip yoga mat with carrying strap
+              - column:
+                  name: price
+                  value: 39.99
+              - column:
+                  name: stock_quantity
+                  value: 180
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: category_id
+                  valueComputed: (SELECT id FROM categories WHERE name = 'Sports & Outdoors')
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  value: ELEC-003
+              - column:
+                  name: name
+                  value: Laptop Stand
+              - column:
+                  name: description
+                  value: Ergonomic aluminum laptop stand
+              - column:
+                  name: price
+                  value: 49.99
+              - column:
+                  name: stock_quantity
+                  value: 0
+              - column:
+                  name: status
+                  value: OUT_OF_STOCK
+              - column:
+                  name: category_id
+                  valueComputed: (SELECT id FROM categories WHERE name = 'Electronics')
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  value: BOOK-003
+              - column:
+                  name: name
+                  value: Domain-Driven Design
+              - column:
+                  name: description
+                  value: Tackling complexity in the heart of software
+              - column:
+                  name: price
+                  value: 59.99
+              - column:
+                  name: stock_quantity
+                  value: 75
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: category_id
+                  valueComputed: (SELECT id FROM categories WHERE name = 'Books')

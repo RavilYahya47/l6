@@ -1,0 +1,30 @@
+spring:
+  jpa:
+    show-sql: false
+  datasource:
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 10
+  liquibase:
+    enabled: true
+  cache:
+    type: redis
+    redis:
+      time-to-live: 300000
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+
+logging:
+  level:
+    com.course.lesson6: INFO
+    org.springframework.web: WARN
+    org.hibernate.SQL: INFO
